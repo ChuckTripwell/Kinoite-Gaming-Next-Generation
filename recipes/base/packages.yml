@@ -77,16 +77,16 @@ modules:
   - type: dnf
     install:
       packages:
-        - gamescope        # compositeur/upscaler (FSR, résolutions custom, HDR)
+        #- gamescope        # compositeur/upscaler (FSR, résolutions custom, HDR)
         - gamemode         # optimisation CPU/GPU à la demande
-        - gamemode.i686
-        - mangohud         # overlay FPS/temps de frame
-        - mangohud.i686
-        - vkBasalt         # post-traitement (CAS, équivalent ReShade)
-        - vkBasalt.i686
-        - goverlay         # interface de configuration MangoHud
-        - vulkan-tools     # vulkaninfo (diagnostic)
-        - steam-devices    # règles udev des manettes (Steam, DualSense, Xbox…)
+        #- gamemode.i686
+        #- mangohud         # overlay FPS/temps de frame
+        #- mangohud.i686
+        #- vkBasalt         # post-traitement (CAS, équivalent ReShade)
+        #- vkBasalt.i686
+        #- goverlay         # interface de configuration MangoHud
+        #- vulkan-tools     # vulkaninfo (diagnostic)
+        #- steam-devices    # règles udev des manettes (Steam, DualSense, Xbox…)
 
   # Utilitaires disque : GNOME Disks (montage ISO, SMART, benchmarks)
   #- type: dnf
