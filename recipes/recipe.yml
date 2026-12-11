@@ -79,9 +79,9 @@ modules:
   #- from-file: base/gaming.yml
 
   # Nettoyage : toolchain de build, repos et COPRs désactivés
-  - type: script
-    scripts:
-      - cleanup.sh
+  #- type: script
+  #  scripts:
+  #    - cleanup.sh
 
   # Repos distro dnf5 -> /etc/yum.repos.d (dnf5 les a déplacés sous /usr ;
   # le depsolve anaconda de bootc-image-builder ne lisait plus rien) :
