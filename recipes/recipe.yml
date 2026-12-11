@@ -1,9 +1,9 @@
 ---
 # yaml-language-server: $schema=https://schema.blue-build.org/recipe-v1.json
-name: kinoite-gaming-next-generation
+name: frankengold-desktop
 description: Universal Kinoite 45 gaming image (next-gen) — CachyOS kernel, NVIDIA open + AMD ROCm (auto-detected at boot)
-base-image: quay.io/fedora-ostree-desktops/kinoite
-image-version: 45
+base-image: ghcr.io/ublue-os/bazzite-nvidia
+image-version: latest
 platforms:
   - linux/amd64
 modules:
@@ -21,15 +21,15 @@ modules:
 
   # NVIDIA (RPMFusion), kmods rpmbuild clang contre le kernel CachyOS
   ## Ne se lie qu'au matériel NVIDIA : inerte sur machine AMD
-  - type: script
-    scripts:
-      - nvidia.sh
+  #- type: script
+  #  scripts:
+  #    - nvidia.sh
 
   # AMD ROCm : dépôt officiel + pile userland
   ## amdgpu est in-tree (kernel CachyOS) : inerte sur machine NVIDIA
-  - type: script
-    scripts:
-      - rocm.sh
+  #- type: script
+  #  scripts:
+  #    - rocm.sh
 
   # MediaTek MT7927 WiFi + MT6639 Bluetooth, précompilés
   - type: script
@@ -38,9 +38,9 @@ modules:
 
   # Périphériques gaming — xpadneo (BT Xbox), xone (dongle USB Xbox)
   ## FAIL-SOFT : add-on matériel, sources GitHub ; le build public continue
-  - type: script
-    scripts:
-      - controllers.sh
+  #- type: script
+  #  scripts:
+  #    - controllers.sh
 
   # Périphériques gaming — OpenRazer (claviers/souris Razer)
   ## FAIL-SOFT ; kmods clang contre le kernel CachyOS + daemon Python
@@ -56,14 +56,14 @@ modules:
 
   # Codecs système universels : RPMFusion + VA-API/Vulkan AMD (freeworld)
   # + pont NVDEC -> VA-API NVIDIA (libva-nvidia-driver), 32 bits inclus
-  - type: script
-    scripts:
-      - codecs.sh
+  #- type: script
+  #  scripts:
+  #    - codecs.sh
 
   # Wine + winetricks + protontricks
-  - type: script
-    scripts:
-      - wine.sh
+  #- type: script
+  #  scripts:
+  #    - wine.sh
 
   # Optimisations réactivité/légèreté (les 4 points) :
   #   Baloo masqué, irqbalance et Discover retirés ;
@@ -76,7 +76,7 @@ modules:
   - from-file: base/packages.yml
 
   # Gaming (flatpaks)
-  - from-file: base/gaming.yml
+  #- from-file: base/gaming.yml
 
   # Nettoyage : toolchain de build, repos et COPRs désactivés
   - type: script
