@@ -24,16 +24,16 @@ modules:
   - type: dnf
     install:
       packages:
-        - firewalld
-        - firewall-config
-        - firewall-applet
-        - cups
+        #- firewalld
+        #- firewall-config
+        #- firewall-applet
+        #- cups
         - avahi
-        - tmux
-        - htop
-        - distrobox
-        - fastfetch
-        - zenity
+        #- tmux
+        #- htop
+        #- distrobox
+        #- fastfetch
+        #- zenity
         - zsh
         - libcec
 
@@ -89,10 +89,10 @@ modules:
         - steam-devices    # règles udev des manettes (Steam, DualSense, Xbox…)
 
   # Utilitaires disque : GNOME Disks (montage ISO, SMART, benchmarks)
-  - type: dnf
-    install:
-      packages:
-        - gnome-disk-utility
+  #- type: dnf
+  #  install:
+  #    packages:
+  #      - gnome-disk-utility
 
   # Services — impression et découverte réseau ACTIFS :
   #   cups + avahi démarrés au boot : la socket-activation seule ne suffit
@@ -106,11 +106,11 @@ modules:
     system:
       enabled:
         - cups.service
-        - cups.socket
+        #- cups.socket
         - scx_loader.service
         - avahi-daemon.service
         - avahi-daemon.socket
-        - firewalld.service
+        #- firewalld.service
         - podman.socket
         - swam-btrfs-compress.service
         - thermald.service    # thermique Intel (inerte sur AMD)
