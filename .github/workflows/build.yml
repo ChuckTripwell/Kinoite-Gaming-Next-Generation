@@ -42,11 +42,26 @@ jobs:
       - name: Sign custom kernel image
         env:
           KERNEL_SECRET: ${{ secrets.KERNEL_SECRET }}
-          TARGET_IMG: localhost/${{ github.event.repository.name }}:latest
         run: |
           set -euo pipefail
 
-          target_img="${TARGET_IMG,,}"
+          echo "Discovering latest local image..."
+
+          target_img="$(
+              buildah images --format '{{.Name}}:{{.Tag}} {{.CreatedAt}}' |
+              grep -v '<none>' |
+              sort -k2,3 |
+              tail -n 1 |
+              awk '{print $1}'
+          )"
+
+          [[ -n "$target_img" ]] || {
+              echo "No local images found in Buildah storage" >&2
+              buildah images
+              exit 1
+          }
+
+          echo "Selected image: $target_img"
 
           script_path="$(find . -maxdepth 4 -name 'sign-kernel.sh' -print -quit || true)"
           [[ -n "$script_path" ]] || { echo "sign-kernel.sh not found in repository" >&2; exit 1; }
